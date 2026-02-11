@@ -1,20 +1,19 @@
 
-#include <Adafruit_GFX.h>    // Core graphics library
-#include <Adafruit_ST7789.h> // Hardware-specific library for ST7789
+// #include <Adafruit_GFX.h>    // Core graphics library
+// #include <Adafruit_ST7789.h> // Hardware-specific library for ST7789
 #include <SPI.h>
-  #define TFT_CS        7
-  #define TFT_RST        8 // Or set to -1 and connect to Arduino RESET pin
-  #define TFT_DC         9
+  // #define TFT_CS        8
+  // #define TFT_RST        7 // Or set to -1 and connect to Arduino RESET pin
+  // #define TFT_DC         9
+#include <TFT_eSPI.h>
 
-
-Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
-
-
+// Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
+TFT_eSPI tft = TFT_eSPI();
 
 void setup(void) {
 
-  tft.init(240, 320);           // Init ST7789 320x240
-
+  // tft.init(240, 320);           // Init ST7789 320x240
+  tft.init();
 
   // SPI speed defaults to SPI_DEFAULT_FREQ defined in the library, you can override it here
   // Note that speed allowable depends on chip and quality of wiring, if you go too fast, you
@@ -22,15 +21,22 @@ void setup(void) {
   // tft.setSPISpeed(40000000);
   
   tft.fillScreen(0x0000);
-  tft.setRotation(3);
-  tft.fillScreen(ConvertRGB(8,38,22));
-  tft.fillRect(0,0,tft.width(),40,ConvertRGB(20,94,54));
+  tft.setRotation(1);
+  tft.fillScreen(tft.color565(8,38,22));
+  tft.fillRect(0,0,tft.width(),40,tft.color565(20,94,54));
 
-  // tft.fillRect(0,0,tft.width(),80,ConvertRGB(136,8,8));
+  // tft.fillRect(0,0,tft.width(),80,tft.color565(136,8,8));
   tft.setCursor(15,15);
-  tft.setTextColor(ConvertRGB(10,10,10));
+  tft.setTextColor(tft.color565(10,10,10));
   tft.setTextSize(2);
   tft.print("siemanko");
+  tft.setTextColor(tft.color565(150,150,150));
+  tft.setCursor(13,13);
+  tft.print("siemanko"); 
+  tft.setCursor(20,220);
+  tft.setTextSize(1);
+  tft.setTextColor(tft.color565(224,194,45));
+  tft.print("Build using patched TFT_eSPI");
 }
 int s =1;
 int m =0;
@@ -57,17 +63,12 @@ int cntr(int width){
   int r = (tft.width()/2)-(width/2);
   return r;
 }
-word ConvertRGB( byte R, byte G, byte B)
-{
-  return ( ((R & 0xF8) << 8) | ((G & 0xFC) << 3) | (B >> 3) );
-}
+
 void loop() {
   delay(1000);
-  tft.setTextColor(ConvertRGB(150,150,150));
-  tft.setCursor(13,13);
-  tft.print("siemanko"); 
+  tft.setTextSize(2);
   tft.setCursor(41,127);
-  tft.setTextColor(ConvertRGB(110,110,110),ConvertRGB(8,38,22));
+  tft.setTextColor(tft.color565(135,40,181),tft.color565(8,38,22));
   tft.print(intr());
 
   // delay(1000);
